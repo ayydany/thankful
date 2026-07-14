@@ -1,94 +1,71 @@
-String.prototype.replaceChars = function (character, replacement) {
-  var str = this;
-  var a;
-  var b;
-  for (var i = 0; i < str.length; i++) {
-    if (str.charAt(i) == character) {
-      a = str.substr(0, i) + replacement;
-      b = str.substr(i + 1);
-      str = a + b;
+const providers = {
+  "-a": {
+    url: "https://www.amazon.com/s",
+    param: "field-keywords",
+    extra: { url: "search-alias=aps" }
+  },
+  "-y": {
+    url: "https://www.youtube.com/results",
+    param: "search_query"
+  },
+  "-w": {
+    url: "https://en.wikipedia.org/w/index.php",
+    param: "search"
+  },
+  "-m": {
+    url: "https://www.wolframalpha.com/input/",
+    param: "i"
+  },
+  "-h": {
+    url: "https://alpha.wallhaven.cc/search",
+    param: "q",
+    extra: {
+      categories: "111",
+      purity: "100",
+      resolutions: "1920x1080",
+      sorting: "relevance",
+      order: "desc"
     }
   }
-  return str;
 };
 
-function search(query) {
-  switch (query.substr(0, 2)) {
-    case "-a":
-      query = query.substr(3);
-      window.location =
-        "http://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Daps&field-keywords=" +
-        query.replaceChars(" ", "+");
-      break;
+const defaultProvider = {
+  url: "https://www.google.com/search",
+  param: "q"
+};
 
-    case "-y":
-      query = query.substr(3);
-      window.location =
-        "https://www.youtube.com/results?search_query=" +
-        query.replaceChars(" ", "+");
-      break;
+function performSearch(query) {
+  if (!query) return;
 
-    case "-w":
-      query = query.substr(3);
-      window.location =
-        "https://en.wikipedia.org/w/index.php?search=" +
-        query.replaceChars(" ", "%20");
-      break;
+  const prefix = query.substring(0, 2);
+  let provider = defaultProvider;
+  let searchTerm = query;
 
-    case "-m":
-      query = query.substr(3);
-      window.location =
-        "http://www.wolframalpha.com/input/?i=" +
-        query.replaceChars("+", "%2B");
-      break;
-
-    case "-h":
-      query = query.substr(3);
-      window.location =
-        "http://alpha.wallhaven.cc/search?q=" +
-        query.concat(
-          "&categories=111&purity=100&resolutions=1920x1080&sorting=relevance&order=desc"
-        );
-      break;
-
-    default:
-      window.location =
-        "https://www.google.com/search?q=" + query.replaceChars(" ", "+");
+  if (providers[prefix] && query.charAt(2) === " ") {
+    provider = providers[prefix];
+    searchTerm = query.substring(3);
   }
+
+  const targetUrl = new URL(provider.url);
+
+  if (provider.extra) {
+    for (const [key, value] of Object.entries(provider.extra)) {
+      targetUrl.searchParams.append(key, value);
+    }
+  }
+
+  targetUrl.searchParams.append(provider.param, searchTerm);
+  window.location.href = targetUrl.toString();
 }
 
 window.onload = function () {
-  // search
-  searchinput = document.getElementById("searchbox");
-  if (!!searchinput) {
-    searchinput.addEventListener("keypress", function (a) {
-      var key = a.keyCode;
-      if (key == 13) {
-        var query = this.value;
-        search(query);
-      }
+  const searchForm = document.getElementById("searchform");
+  const searchInput = document.getElementById("searchbox");
+
+  if (searchForm && searchInput) {
+    searchForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      performSearch(searchInput.value);
     });
   }
-
-  // jump to search when tab is pressed
-  document.getElementById("search_sqr");
 };
-
-//
-// To add a new search provider, paste the following between the last "break;" and "default:" (Line 39 & 40)
-//
-//         case "-a":
-//          query = query.substr(3);
-//          window.location =
-//             "https://en.website.com/" +
-//             query.replaceChars(" ", "%20");
-//          break;
-//
-// -a on ln68 should be replaced with a "-letter" of your choice. You can also change it to !a, .a, /a etc.
-// https://en.website.com/ on ln70 should be replaced with the search page of the website. To find this, make a few searches on your website.
-//Try to identify where your search is in the URL. If you're not sure, post in the thread and someone should help you out
-//
-// You can use the above two to modify an existing rule
-//
-// If you wish to change the number of characters in a "case", you need to change the line below, changing query.substr() to n+1, n being the number of characters.
-// This ensures that when you search for something, the whole of your idenfier and the space between the identifier and query are removed.

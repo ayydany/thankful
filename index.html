@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>are you thankful?</title>
-        <link rel="icon" type="image/png" sizes="192x192"  href="/android-icon-192x192.png">
+        <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
         <link rel="icon" type="image/png" sizes="32x32" href="/res/favicon/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="96x96" href="/res/favicon/favicon-96x96.png">
         <link rel="icon" type="image/png" sizes="16x16" href="/res/favicon/favicon-16x16.png">
@@ -12,13 +13,15 @@
     </head>
 
     <body>
-        <div id=header>
+        <header id="header">
             <span id="title">are you thankful?</span>
-            <input id="searchbox" placeholder="search anything" autofocus type="text" autocomplete="true" onblur="this.value=''"/>
-        </div>
+            <form id="searchform" action="#">
+                <input id="searchbox" placeholder="search anything" autofocus type="text" autocomplete="off" onblur="this.value=''"/>
+            </form>
+        </header>
 
-        <div id=container>
-            <div class=linkblock>
+        <main id="container">
+            <div class="linkblock">
                 <img class="image" src="res/img1.jpg" alt="cute">
                 <ul class="link">
                     <li><a href="https://4chan.org/">4chan</a></li>
@@ -29,7 +32,7 @@
                 </ul>
             </div>
 
-            <div class=linkblock>
+            <div class="linkblock">
                 <img class="image" src="res/img2.jpg" alt="cute">
                 <ul class="link">
                     <li><a href="https://www.amazon.es">amazon</a></li>
@@ -40,7 +43,7 @@
                 </ul>
             </div>
 
-            <div class=linkblock>
+            <div class="linkblock">
                 <img class="image" src="res/img3.jpg" alt="cute">
                 <ul class="link">
                     <li><a href="https://binance.com">binance</a></li>
@@ -49,11 +52,10 @@
                     <li><a href="https://degiro.pt/">degiro</a></li>
                     <li><a href="https://interactivebrokers.com">ibkr</a></li>
                     <li><a href="https://finance.yahoo.com/">finance</a></li>
-
                 </ul>
             </div>
 
-            <div class=linkblock>
+            <div class="linkblock">
                 <img class="image" src="res/img4.jpg" alt="cute">
                 <ul class="link">
                     <li><a href="https://disneyplus.com/">disney+</a></li>
@@ -61,11 +63,10 @@
                     <li><a href="https://primevideo.com">prime</a></li>
                     <li><a href="https://di.fm/">di.fm</a></li>
                     <li><a href="https://open.spotify.com/">spotify</a></li>
-
                 </ul>
             </div>
 
-            <div class=linkblock>
+            <div class="linkblock">
                 <img class="image" src="res/img5.jpg" alt="cute">
                 <ul class="link">
                     <li><a href="https://completionist.me/steam/profile/76561198059617948">completionist</a></li>
@@ -76,7 +77,7 @@
                 </ul>
             </div>
 
-            <div class=linkblock>
+            <div class="linkblock">
                 <img class="image" src="res/img6.jpg" alt="cute">
                 <ul class="link">
                     <li><a href="https://gg.deals/">ggdeals</a></li>
@@ -85,9 +86,9 @@
                     <li><a href="https://psdeals.net/pt-store">psdeals</a></li>
                     <li><a href="https://kuantokusta.pt/">kuantokusta</a></li>
                 </ul>
-        </div>
+            </div>
+        </main>
+
+        <script src="scripts/search.js" type="text/javascript"></script>
     </body>
-
-    <script src="scripts/search.js" type="text/javascript"></script>
-
 </html>
