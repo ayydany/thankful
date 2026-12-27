@@ -1,6 +1,6 @@
 # thankful
 
-<a href="https://buymeacoffee.com/ayydany"><img src="https://raw.githubusercontent.com/ayydany/ayydany/main/assets/buy-me-a-coffee.svg" height="40" alt="Buy me a coffee"></a>
+<a href="https://www.buymeacoffee.com/ayydany"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
  
 ![preview](https://github.com/ayydany/thankful/blob/master/preview.png?raw=true)
 [live version](https://thankful.ayydany.com)
