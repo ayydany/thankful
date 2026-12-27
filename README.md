@@ -43,4 +43,4 @@ It's also possible to change the search script to add new or remove old search v
 
 If this helped you out, a coffee is always appreciated 😄
 
-<a href="https://www.buymeacoffee.com/ayydany"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
+<a href="https://ko-fi.com/ayydany"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36"></a>
