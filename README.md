@@ -1,4 +1,6 @@
 # thankful
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-cba6f7?logo=buymeacoffee&logoColor=1e1e2e)](https://buymeacoffee.com/ayydany)
  
 ![preview](https://github.com/ayydany/thankful/blob/master/preview.png?raw=true)
 [live version](https://thankful.ayydany.com)
